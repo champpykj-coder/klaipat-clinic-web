@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# เมื่อทราบโดเมนจริง ให้เอา # ข้างล่างออกและแก้ชื่อโดเมน
+# Sitemap: https://www.your-domain.com/sitemap.xml

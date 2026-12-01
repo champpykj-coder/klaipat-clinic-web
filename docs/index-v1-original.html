@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คลินิกเวชกรรมใกล้แพทย์ | Klaipat Clinic</title>
+  <meta name="description" content="คลินิกเวชกรรมใกล้แพทย์ (Klaipat Clinic) ดูแลทุกวัยในครอบครัว ทั้งสูตินรีเวชกรรม สุขภาพเพศ โรคเด็ก วัคซีน อายุรกรรม และบริการพื้นฐานทางการแพทย์">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #070C52;
+      --navy-deep: #000850;
+      --navy-soft: #141A6A;
+      --mint: #2CD8B8;
+      --mint-deep: #28D8B8;
+      --mint-bright: #2EDABB;
+      --mint-soft: #E7FAF6;
+      --mint-mid: #B8F0E4;
+      --white: #FFFFFF;
+      --offwhite: #F6F8FC;
+      --text: #16183A;
+      --muted: #4A4E72;
+      --line: #D9DEEA;
+      --ph-bg: #FFF8E8;
+      --ph-fg: #6A4A00;
+      --ph-line: #E0C36A;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(7, 12, 82, 0.08);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "IBM Plex Sans Thai", "Sarabun", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--navy); }
+    h1, h2, h3, .brand-en, .btn {
+      font-family: "Prompt", "IBM Plex Sans Thai", sans-serif;
+    }
+    .wrap {
+      width: min(100% - 32px, var(--max));
+      margin-inline: auto;
+    }
+
+    /* Draft banner */
+    .draft-banner {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 13px;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: .01em;
+    }
+    .draft-banner strong { color: var(--mint); font-weight: 600; }
+
+    /* Header */
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-text strong { font-size: 15px; font-weight: 700; }
+    .brand-en { font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .nav-links a:hover { color: var(--navy-soft); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.2;
+      border: 2px solid transparent;
+      transition: transform .15s ease, background .15s ease, color .15s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-mint {
+      background: var(--mint);
+      color: var(--navy);
+    }
+    .btn-mint:hover { background: var(--mint-bright); }
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-navy:hover { background: var(--navy-soft); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 14px; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(1200px 480px at 80% -10%, rgba(44,216,184,.18), transparent 60%),
+        linear-gradient(180deg, #f4f7ff 0%, var(--white) 100%);
+      padding: 32px 0 20px;
+    }
+    .hero-grid { display: grid; gap: 28px; }
+    .kicker {
+      display: inline-block;
+      color: var(--navy);
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-mid);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 7vw, 46px);
+      line-height: 1.25;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero .official {
+      font-size: clamp(16px, 3.6vw, 20px);
+      color: var(--navy-soft);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 38em;
+      margin-bottom: 22px;
+    }
+    .hero .lead { margin-bottom: 10px; font-weight: 600; color: inherit; }
+    .lead-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+    .lead-list li { position: relative; padding-left: 26px; font-size: 17px; line-height: 1.4; }
+    .lead-list li::before { content: ""; position: absolute; left: 4px; top: .45em; width: 10px; height: 10px; border-radius: 50%; background: #28D8B8; }
+    .lead-list li span { display: block; font-size: 13px; opacity: .65; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .team-banner {
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+    .team-banner img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: linear-gradient(#fff, #f4f7ff);
+    }
+    .team-caption {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 14px 12px;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    section.alt { background: var(--offwhite); }
+    .section-label {
+      color: var(--navy);
+      font-weight: 700;
+      letter-spacing: .06em;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(24px, 5vw, 34px);
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .prose { max-width: 44em; color: var(--muted); }
+    .prose p + p { margin-top: 12px; }
+    .tagline {
+      margin-top: 18px;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    /* Services */
+    .cards {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+      box-shadow: 0 4px 16px rgba(7,12,82,.04);
+    }
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--mint);
+      font-family: "Prompt", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-size: 18px;
+      color: var(--navy);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .card .en {
+      font-size: 13px;
+      color: #6b7094;
+      margin-bottom: 8px;
+    }
+    .card p { font-size: 15px; color: var(--muted); }
+
+    /* Why */
+    .why-grid { display: grid; gap: 14px; margin-top: 24px; }
+    .why {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      border-left: 4px solid var(--mint);
+      box-shadow: var(--shadow);
+    }
+    .why h3 { color: var(--navy); font-size: 18px; margin-bottom: 6px; }
+    .why p { color: var(--muted); font-size: 15px; }
+
+    /* Team */
+    .doctors {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .doctor {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(7,12,82,.04);
+    }
+    .avatar {
+      flex-shrink: 0;
+      width: 96px;
+      min-height: 76px;
+      padding: 8px 8px 10px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--mint);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: "Prompt", "IBM Plex Sans Thai", sans-serif;
+      line-height: 1.15;
+    }
+    .avatar .nick-kicker {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .avatar .nick-main {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .doctor h3 {
+      font-size: 17px;
+      color: var(--navy);
+      line-height: 1.35;
+      font-weight: 600;
+    }
+    .doctor .spec { font-size: 15px; color: var(--muted); margin-top: 2px; }
+    .doctor .en { font-size: 13px; color: #6b7094; }
+    .map-btn {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+    .sched-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .sched {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 18px 16px;
+      box-shadow: var(--shadow);
+    }
+    .sched h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .sched .hours-sum {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .sched ol {
+      list-style: none;
+      display: grid;
+      gap: 0;
+    }
+    .sched li {
+      display: grid;
+      grid-template-columns: 4.6em 1fr auto;
+      gap: 8px;
+      align-items: baseline;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .sched li:first-child { border-top: 0; }
+    .sched .day { font-weight: 600; color: var(--navy); }
+    .sched .who { color: var(--navy); font-weight: 600; text-align: right; }
+    .sched .time { color: var(--muted); font-size: 14px; }
+    .sched-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 40em;
+    }
+    .social-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(44,216,184,.35);
+      color: #E8EDFF;
+      font-size: 15px;
+    }
+    .central .social-row a { color: var(--mint); }
+
+    /* FAQ */
+    details.faq {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 4px 16px;
+      margin-top: 10px;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--navy);
+      padding: 14px 0;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      color: var(--mint-deep);
+      font-family: "Prompt", sans-serif;
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    details.faq[open] summary::after { content: "–"; }
+    details.faq p { color: var(--muted); padding: 0 0 14px; }
+
+    /* Contact */
+    .contact-grid { display: grid; gap: 14px; margin-top: 24px; }
+    .place {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .place h3 { color: var(--navy); margin-bottom: 10px; font-size: 20px; }
+    .place p, .place li { color: var(--muted); }
+    .place ul { list-style: none; display: grid; gap: 8px; }
+    .place a.tel { color: var(--navy); font-weight: 600; text-decoration: none; }
+    .central {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .central h3, .central a.tel, .central a { color: var(--mint); }
+    .central p, .central li { color: #E8EDFF; }
+
+    /* Footer */
+    footer.site {
+      background: var(--navy-deep);
+      color: #C9CDE8;
+      padding: 36px 0 28px;
+      font-size: 14px;
+    }
+    footer.site .name { color: var(--white); font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+    footer.site p + p { margin-top: 8px; }
+    footer.site .copy { margin-top: 18px; color: #9AA0C4; }
+
+    @media (min-width: 720px) {
+      .nav-links { display: flex; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid .central { grid-column: 1 / -1; }
+      .doctors { grid-template-columns: repeat(2, 1fr); }
+      .sched-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .hero { padding: 48px 0 36px; }
+      .hero-grid { grid-template-columns: 1fr 1.05fr; align-items: center; }
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .contact-grid { grid-template-columns: 1.1fr 1fr 1fr; }
+      .contact-grid .central { grid-column: auto; }
+      section { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="draft-banner">
+    <strong>ฉบับร่างเพื่อตรวจทาน</strong> — ยังไม่ใช่เว็บไซต์จริง
+  </div>
+
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="logo.png" width="48" height="48" alt="โลโก้คลินิกเวชกรรมใกล้แพทย์">
+        <span class="brand-text">
+          <strong>คลินิกใกล้แพทย์</strong>
+          <span class="brand-en">KLAIPAT CLINIC</span>
+        </span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">เราคือใคร</a></li>
+        <li><a href="#services">บริการ</a></li>
+        <li><a href="#team">ทีมงาน</a></li>
+        <li><a href="#schedule">ตารางลงตรวจ</a></li>
+        <li><a href="#contact">ติดต่อ</a></li>
+      </ul>
+      <a class="btn btn-mint btn-sm" href="https://line.me/R/ti/p/@klaipatclinic">สอบถามทาง LINE</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker">คลินิกเวชกรรมใกล้แพทย์</span>
+          <h1>ใกล้แพทย์<br>เหมือนมีแพทย์อยู่ใกล้คุณ</h1>
+          <p class="official">Klaipat Clinic</p>
+          <p class="lead">ดูแลผู้รับบริการทุกวัยในครอบครัว</p>
+          <ul class="lead-list">
+            <li>สูตินรีเวชกรรม <span>Obstetrics &amp; Gynaecology</span></li>
+            <li>สุขภาพเพศ <span>Sexual Health</span></li>
+            <li>โรคเด็กและวัคซีน <span>Pediatrics &amp; Vaccination</span></li>
+            <li>อายุรกรรม <span>Internal Medicine</span></li>
+            <li>บริการพื้นฐานทางการแพทย์ <span>General Medical Care</span></li>
+          </ul>
+          <div class="hero-cta">
+            <a class="btn btn-navy" href="https://line.me/R/ti/p/@klaipatclinic">สอบถามทาง LINE</a>
+            <a class="btn btn-ghost" href="#services">ดูบริการ</a>
+          </div>
+        </div>
+        <figure class="team-banner">
+          <img src="team.jpg" width="2048" height="506" alt="ทีมแพทย์และบุคลากรของคลินิกเวชกรรมใกล้แพทย์ จำนวน 12 คน">
+          <figcaption class="team-caption">ทีมแพทย์และบุคลากรของคลินิกเวชกรรมใกล้แพทย์</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <p class="section-label">About</p>
+        <h2>เราคือใคร</h2>
+        <div class="prose">
+          <p>คลินิกเวชกรรมใกล้แพทย์ (Klaipat Clinic) ให้บริการผู้รับบริการทุกวัยในครอบครัว ตั้งแต่เด็ก ผู้ใหญ่ ผู้สูงวัย ไปจนถึงการดูแลด้านสูตินรีเวชกรรมและสุขภาพเพศ โดยมีทีมแพทย์และบุคลากรทางการแพทย์ร่วมดูแล</p>
+          <p>โดยทีมอาจารย์แพทย์จากโรงพยาบาลธรรมศาสตร์</p>
+          <p>ปัจจุบันเปิดให้บริการ ๒ สาขา ได้แก่ สาขาแมนฮัตตัน และสาขาคลองหลวง สาขาคลองหลวงเปิดทุกวันช่วงเย็น สาขาแมนฮัตตันเปิดช่วงเย็นวันจันทร์–เสาร์ และเช้าวันอาทิตย์</p>
+          <p class="tagline">ใกล้แพทย์ เหมือนมีแพทย์อยู่ใกล้คุณ</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="alt">
+      <div class="wrap">
+        <p class="section-label">Services</p>
+        <h2>บริการของคลินิก</h2>
+        <p class="prose">บริการตามที่คลินิกเผยแพร่ มีดังนี้</p>
+        <div class="cards">
+          <article class="card">
+            <span class="card-num">1</span>
+            <h3>ฝากครรภ์ ทำคลอด สูตินรีเวชกรรม ตรวจภายใน</h3>
+            <p class="en">Obstetrics &amp; Gynaecology, Antenatal Care</p>
+          </article>
+          <article class="card">
+            <span class="card-num">2</span>
+            <h3>สุขภาพเพศ ปัญหาสมรรถภาพทางเพศ</h3>
+            <p class="en">Sexual Health, Sexual Dysfunction</p>
+            <p>รวมบริการตรวจเอชไอวี (HIV testing) และยา PrEP และ PEP</p>
+          </article>
+          <article class="card">
+            <span class="card-num">3</span>
+            <h3>โรคเด็ก วัคซีนหลัก/เสริม</h3>
+            <p class="en">Paediatrics, Vaccination</p>
+          </article>
+          <article class="card">
+            <span class="card-num">4</span>
+            <h3>โรคทั่วไป อายุรกรรม ความดัน เบาหวาน</h3>
+            <p class="en">Internal Medicine, Hypertension, Diabetes</p>
+          </article>
+          <article class="card">
+            <span class="card-num">5</span>
+            <h3>ทำแผล ฉีดยาคุม</h3>
+            <p class="en">Wound Care, Contraceptive Injection</p>
+          </article>
+          <article class="card">
+            <span class="card-num">6</span>
+            <h3>ใบรับรองแพทย์</h3>
+            <p class="en">Medical Certificate</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="wrap">
+        <p class="section-label">Our team</p>
+        <h2>ทีมแพทย์และบุคลากร</h2>
+        <figure class="team-banner">
+          <img src="team.jpg" width="2048" height="506" alt="ภาพทีมแพทย์และบุคลากร 12 คน ของคลินิกเวชกรรมใกล้แพทย์">
+        </figure>
+        <p class="prose" style="margin-top:20px">คลินิกมีทีมแพทย์และบุคลากรทางการแพทย์ร่วมให้บริการ รายชื่อแพทย์ตามที่คลินิกแจ้ง มีดังนี้</p>
+        <div class="doctors">
+          <article class="doctor">
+            <div class="avatar" aria-label="พี่หมอเอ้"><span class="nick-kicker">พี่หมอ</span><span class="nick-main">เอ้</span></div>
+            <div>
+              <h3>รศ.ดร.นพ.อติวุทธ กมุทมาศ</h3>
+              <p class="spec">สูติ-นรีเวชและเวชศาสตร์ทางเพศ</p>
+              <p class="en">Obstetrics &amp; Gynaecology, Sexual Medicine</p>
+            </div>
+          </article>
+          <article class="doctor">
+            <div class="avatar" aria-label="หมอแชมป์"><span class="nick-kicker">หมอ</span><span class="nick-main">แชมป์</span></div>
+            <div>
+              <h3>อ.นพ.คริษฐ์ จายะสกุล</h3>
+              <p class="spec">สูติ-นรีเวชและเวชศาสตร์ทางเพศ</p>
+              <p class="en">Obstetrics &amp; Gynaecology, Sexual Medicine</p>
+            </div>
+          </article>
+          <article class="doctor">
+            <div class="avatar" aria-label="หมอสตางค์"><span class="nick-kicker">หมอ</span><span class="nick-main">สตางค์</span></div>
+            <div>
+              <h3>แพทย์ อมรธิษณ์ ชัยมงคล</h3>
+              <p class="spec">สูติ-นรีเวชและเวชศาสตร์ทางเพศ</p>
+              <p class="en">Obstetrics &amp; Gynaecology, Sexual Medicine</p>
+            </div>
+          </article>
+          <article class="doctor">
+            <div class="avatar" aria-label="หมอเหว่ง"><span class="nick-kicker">หมอ</span><span class="nick-main">เหว่ง</span></div>
+            <div>
+              <h3>นพ.ภัทรภูมิ ภาณุทัต</h3>
+              <p class="spec">อายุรกรรม</p>
+              <p class="en">Internal Medicine</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="alt">
+      <div class="wrap">
+        <p class="section-label">Clinic hours</p>
+        <h2>ตารางแพทย์ลงตรวจ</h2>
+        <div class="sched-grid">
+          <article class="sched">
+            <h3>สาขาแมนฮัตตัน</h3>
+            <p class="hours-sum">จันทร์–เสาร์ 17:00–20:00 น. · อาทิตย์ 09:00–12:00 น.</p>
+            <ol>
+              <li><span class="day">จันทร์</span><span class="time">17:00–20:00 น.</span><span class="who">พี่หมอเอ้</span></li>
+              <li><span class="day">อังคาร</span><span class="time">17:00–20:00 น.</span><span class="who">หมอสตางค์</span></li>
+              <li><span class="day">พุธ</span><span class="time">17:00–20:00 น.</span><span class="who">พี่หมอเอ้</span></li>
+              <li><span class="day">พฤหัส</span><span class="time">17:00–20:00 น.</span><span class="who">หมอแชมป์</span></li>
+              <li><span class="day">ศุกร์</span><span class="time">17:00–20:00 น.</span><span class="who">หมอแชมป์</span></li>
+              <li><span class="day">เสาร์</span><span class="time">17:00–20:00 น.</span><span class="who">หมอเหว่ง</span></li>
+              <li><span class="day">อาทิตย์</span><span class="time">09:00–12:00 น.</span><span class="who">พี่หมอเอ้</span></li>
+            </ol>
+          </article>
+          <article class="sched">
+            <h3>สาขาคลองหลวง</h3>
+            <p class="hours-sum">จันทร์–อาทิตย์ 17:00–20:00 น.</p>
+            <ol>
+              <li><span class="day">จันทร์</span><span class="time">17:00–20:00 น.</span><span class="who">หมอแชมป์</span></li>
+              <li><span class="day">อังคาร</span><span class="time">17:00–20:00 น.</span><span class="who">หมอแชมป์</span></li>
+              <li><span class="day">พุธ</span><span class="time">17:00–20:00 น.</span><span class="who">หมอแชมป์</span></li>
+              <li><span class="day">พฤหัส</span><span class="time">17:00–20:00 น.</span><span class="who">พี่หมอเอ้</span></li>
+              <li><span class="day">ศุกร์</span><span class="time">17:00–20:00 น.</span><span class="who">หมอสตางค์</span></li>
+              <li><span class="day">เสาร์</span><span class="time">17:00–20:00 น.</span><span class="who">พี่หมอเอ้</span></li>
+              <li><span class="day">อาทิตย์</span><span class="time">17:00–20:00 น.</span><span class="who">หมอสตางค์</span></li>
+            </ol>
+          </article>
+        </div>
+        <p class="sched-note">ตารางอาจเปลี่ยนแปลง โปรดโทรยืนยันก่อนเข้ารับบริการ</p>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <p class="section-label">Why us</p>
+        <h2>ทำไมผู้รับบริการจึงมาที่คลินิกนี้</h2>
+        <div class="why-grid">
+          <article class="why">
+            <h3>ดูแลทุกวัยในครอบครัว</h3>
+            <p>มีบริการทั้งเด็ก ผู้ใหญ่ สูตินรีเวชกรรม และสุขภาพเพศ ในคลินิกเดียวกัน</p>
+          </article>
+          <article class="why">
+            <h3>อยู่ใกล้ชุมชนคลองหลวง</h3>
+            <p>มีสาขาแมนฮัตตันและสาขาคลองหลวง เปิดช่วงเย็นวันจันทร์–เสาร์ ทั้งสองสาขา สาขาคลองหลวงเปิดช่วงเย็นวันอาทิตย์ด้วย ส่วนสาขาแมนฮัตตันเปิดช่วงเช้าวันอาทิตย์</p>
+          </article>
+          <article class="why">
+            <h3>สอบถามได้ตรงกับคลินิก</h3>
+            <p>ติดต่อผ่าน LINE @klaipatclinic หรือโทรเบอร์กลางของคลินิก</p>
+          </article>
+          <article class="why">
+            <h3>ให้ข้อมูลอย่างตรงไปตรงมา</h3>
+            <p>แผนการดูแลจะพิจารณาเป็นรายบุคคลหลังซักประวัติและตรวจประเมิน หน้านี้ไม่ได้โฆษณารับรองผลการรักษา</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <p class="section-label">FAQ</p>
+        <h2>คำถามที่พบบ่อย</h2>
+        <details class="faq" open>
+          <summary>เปิดทำการวันและเวลาใด</summary>
+          <p>สาขาแมนฮัตตัน วันจันทร์–เสาร์ 17:00–20:00 น. และวันอาทิตย์ 09:00–12:00 น.<br>สาขาคลองหลวง ทุกวัน 17:00–20:00 น.<br>ตารางอาจเปลี่ยนแปลง โปรดโทรยืนยันก่อนเข้ารับบริการ</p>
+        </details>
+        <details class="faq">
+          <summary>ติดต่อหรือสอบถามได้อย่างไร</summary>
+          <p>เพิ่มเพื่อน LINE @klaipatclinic หรือโทรเบอร์กลาง 099-198-9541 ในเวลาทำการ<br>สาขาแมนฮัตตัน 02-908-6201 · สาขาคลองหลวง 02-516-4261</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="alt">
+      <div class="wrap">
+        <p class="section-label">Contact</p>
+        <h2>ช่องทางติดต่อและที่อยู่</h2>
+        <div class="contact-grid">
+          <article class="place central">
+            <h3>ติดต่อกลาง</h3>
+            <ul>
+              <li>LINE: <a href="https://line.me/R/ti/p/@klaipatclinic">@klaipatclinic</a></li>
+              <li>โทร: <a class="tel" href="tel:0991989541">099-198-9541</a></li>
+              <li>เฟซบุ๊ก: <a href="https://www.facebook.com/61565582587846/">คลินิกใกล้แพทย์</a></li>
+            </ul>
+            <p class="social-row">Facebook / IG / TikTok: คลินิกใกล้แพทย์</p>
+          </article>
+          <article class="place">
+            <h3>สาขาแมนฮัตตัน</h3>
+            <ul>
+              <li>55/49-50 ซอยเทพกุญชร 42 ตำบลคลองหนึ่ง อำเภอคลองหลวง จังหวัดปทุมธานี 12120</li>
+              <li>เวลา: จันทร์–เสาร์ 17:00–20:00 น., อาทิตย์ 09:00–12:00 น.</li>
+              <li>โทร: <a class="tel" href="tel:029086201">02-908-6201</a></li>
+            </ul>
+            <a class="btn btn-ghost map-btn" href="https://maps.app.goo.gl/2Pr48dAEVLQ18Z1TA?g_st=ic">เปิดใน Google Maps</a>
+          </article>
+          <article class="place">
+            <h3>สาขาคลองหลวง</h3>
+            <ul>
+              <li>105/12 ถ.บางขันธ์-หนองเสือ หมู่ 7 ตำบลคลองหนึ่ง อำเภอคลองหลวง จังหวัดปทุมธานี 12120</li>
+              <li>เวลา: จันทร์–อาทิตย์ 17:00–20:00 น.</li>
+              <li>โทร: <a class="tel" href="tel:025164261">02-516-4261</a></li>
+            </ul>
+            <a class="btn btn-ghost map-btn" href="https://maps.app.goo.gl/aRzqJy5SToxb1jMw9?g_st=ic">เปิดใน Google Maps</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p class="name">คลินิกเวชกรรมใกล้แพทย์ (Klaipat Clinic)</p>
+      <p>ข้อความในหน้านี้เป็นข้อมูลทั่วไปเพื่อแนะนำคลินิก ไม่ใช่คำปรึกษาทางการแพทย์เฉพาะราย และไม่ได้เป็นการรับรองผลการรักษา</p>
+      <p class="copy">© 2569 คลินิกเวชกรรมใกล้แพทย์</p>
+    </div>
+  </footer>
+</body>
+</html>
