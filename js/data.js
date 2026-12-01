@@ -15,7 +15,7 @@ window.KLAIPAT = {
   site: {
     // "draft" = ฉบับร่างเพื่อตรวจทาน (ไม่ให้ Google เก็บข้อมูล, แสดงป้ายรอยืนยัน)
     // "production" = เว็บไซต์จริง (ซ่อนข้อมูลที่ยังไม่ยืนยันทั้งหมด)
-    mode: "draft",
+    mode: "production",
     nameTh: "คลินิกเวชกรรมใกล้แพทย์",
     nameShort: "คลินิกใกล้แพทย์",
     nameEn: "Klaipat Clinic",
