@@ -425,19 +425,7 @@
     var banner = $('draft-banner');
     var pill = document.querySelector('.mode-pill');
     if (pill) pill.remove();
-    if (!SOURCE_IS_DRAFT) { banner.hidden = true; return; }
-    if (isDraft()) {
-      var warn = validateSchedule();
-      banner.hidden = false;
-      banner.innerHTML = '<strong>ฉบับร่าง V2.0 เพื่อตรวจทาน</strong> — ส่วนที่มีป้าย <span class="verify">รอยืนยัน</span> จะถูกซ่อนอัตโนมัติในเว็บจริง' +
-        (warn.length ? ' · ⚠️ ตารางมีจุดต้องตรวจ ' + warn.length + ' จุด' : '') +
-        '<button type="button" data-mode="production">ดูแบบเว็บจริง</button>';
-    } else {
-      banner.hidden = true;
-      var p = document.createElement('button'); p.type = 'button'; p.className = 'mode-pill'; p.dataset.mode = 'draft';
-      p.textContent = 'กำลังดูแบบเว็บจริง · กลับฉบับร่าง';
-      document.body.appendChild(p);
-    }
+    banner.hidden = true;
   }
 
   function renderAll() {
