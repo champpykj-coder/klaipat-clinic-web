@@ -142,21 +142,21 @@ window.KLAIPAT = {
       title: "ฝากครรภ์และดูแลคุณแม่", en: "Pregnancy & Antenatal Care",
       desc: "ดูแลคุณแม่และลูกน้อยตั้งแต่เริ่มตั้งครรภ์ ติดตามสุขภาพครรภ์ และให้คำปรึกษาเพื่อเตรียมความพร้อมก่อนคลอด",
       includes: ["ฝากครรภ์และติดตามสุขภาพครรภ์", "ให้คำปรึกษาเตรียมความพร้อมก่อนคลอด"],
-      doctors: ["ae", "champ", "satang"], doctorsVerified: false
+      doctors: ["ae", "champ", "satang"], doctorsVerified: true
     },
     {
       id: "women", icon: "women",
       title: "สุขภาพผู้หญิง", en: "Women's Health",
       desc: "ดูแลปัญหาสุขภาพทางนรีเวช ประจำเดือนผิดปกติ การตรวจภายใน การคุมกำเนิด และสุขภาพผู้หญิงในแต่ละช่วงวัย",
       includes: ["ตรวจภายใน", "ปัญหาประจำเดือนผิดปกติ", "การคุมกำเนิด"],
-      doctors: ["ae", "champ", "satang"], doctorsVerified: false
+      doctors: ["ae", "champ", "satang"], doctorsVerified: true
     },
     {
       id: "sexual", icon: "sexual",
       title: "สุขภาพเพศ", en: "Sexual Health & Sexual Medicine",
       desc: "ให้คำปรึกษาปัญหาสุขภาพเพศและสมรรถภาพทางเพศ ตรวจเอชไอวี และให้บริการ PrEP และ PEP โดยให้ความสำคัญกับความเป็นส่วนตัวและการรับฟังโดยไม่ตัดสิน",
       includes: ["ปัญหาสุขภาพเพศและสมรรถภาพทางเพศ", "ตรวจเอชไอวี (HIV)", "PrEP — ยาป้องกันเอชไอวีก่อนมีความเสี่ยง", "PEP — ยาป้องกันหลังมีความเสี่ยง (ควรเริ่มเร็วที่สุด ภายใน 72 ชั่วโมง)"],
-      doctors: ["ae", "champ", "satang"], doctorsVerified: false,
+      doctors: ["ae", "champ", "satang"], doctorsVerified: true,
       private: true   // ไม่ส่งชื่อบริการนี้ไประบบวัดผล (PDPA)
     },
     {
@@ -178,7 +178,7 @@ window.KLAIPAT = {
       title: "บริการทางการแพทย์อื่น ๆ", en: "Other Medical Services",
       desc: "บริการทำแผล ฉีดยาคุมกำเนิด และออกใบรับรองแพทย์ตามผลการตรวจประเมิน",
       includes: ["ทำแผล", "ฉีดยาคุมกำเนิด", "ใบรับรองแพทย์"],
-      doctors: [], doctorsVerified: false
+      doctors: ["ae", "champ", "satang"], doctorsVerified: true
     }
   ],
 
